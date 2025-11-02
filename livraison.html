@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Options de livraison et suivi de commande - MeubleChic">
+    <title>Livraison - MeubleChic</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="fw-bold text-primary">Meuble</span><span class="fw-bold text-dark">Chic</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                Catalogue
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=salon">Salon</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=chambre">Chambre</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=cuisine">Cuisine</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=bureau">Bureau</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="catalogue.html">Tous les produits</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="livraison.html">Livraison</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex me-3">
+                        <input class="form-control me-2" type="search" placeholder="Rechercher un produit..." aria-label="Search">
+                        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <div class="d-flex">
+                        <a href="panier.html" class="btn btn-primary me-2">
+                            <i class="fas fa-shopping-cart"></i> <span class="badge bg-light text-dark rounded-pill cart-count">0</span>
+                        </a>
+                        <a href="compte.html" class="btn btn-outline-dark">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bannière de la page livraison -->
+    <section class="page-banner bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-3">Livraison & Suivi</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Livraison</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 text-end">
+                    <img src="images/delivery-truck.svg" alt="Livraison" class="img-fluid" style="max-height: 120px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Options de livraison -->
+    <section class="delivery-options py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h2 class="h4 mb-0">Nos options de livraison</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="delivery-option mb-4 p-3 border rounded">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                                        <i class="fas fa-truck fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="col-md-7 mb-3 mb-md-0">
+                                        <h5>Livraison Standard</h5>
+                                        <p class="mb-0">Délai de livraison: 3-5 jours ouvrés</p>
+                                        <small class="text-muted">Livraison du lundi au vendredi</small>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <span class="fw-bold">9,99 €</span>
+                                        <p class="mb-0"><small class="text-success">Gratuit dès 150 €</small></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-option mb-4 p-3 border rounded">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                                        <i class="fas fa-shipping-fast fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="col-md-7 mb-3 mb-md-0">
+                                        <h5>Livraison Express</h5>
+                                        <p class="mb-0">Délai de livraison: 1-2 jours ouvrés</p>
+                                        <small class="text-muted">Livraison du lundi au samedi</small>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <span class="fw-bold">19,99 €</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-option mb-4 p-3 border rounded">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                                        <i class="fas fa-people-carry fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="col-md-7 mb-3 mb-md-0">
+                                        <h5>Livraison Premium</h5>
+                                        <p class="mb-0">Livraison et installation à domicile</p>
+                                        <small class="text-muted">Sur rendez-vous, 7j/7</small>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <span class="fw-bold">49,99 €</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="delivery-option p-3 border rounded">
+                                <div class="row align-items-center">
+                                    <div class="col-md-2 text-center mb-3 mb-md-0">
+                                        <i class="fas fa-store fa-2x text-primary"></i>
+                                    </div>
+                                    <div class="col-md-7 mb-3 mb-md-0">
+                                        <h5>Retrait en magasin</h5>
+                                        <p class="mb-0">Disponible sous 24h</p>
+                                        <small class="text-muted">Aux heures d'ouverture du magasin</small>
+                                    </div>
+                                    <div class="col-md-3 text-md-end">
+                                        <span class="fw-bold text-success">Gratuit</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Zones de livraison -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h2 class="h4 mb-0">Zones de livraison</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Zone</th>
+                                            <th>Pays</th>
+                                            <th>Délai estimé</th>
+                                            <th>Frais supplémentaires</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Zone 1</td>
+                                            <td>France métropolitaine</td>
+                                            <td>3-5 jours</td>
+                                            <td>Aucun</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zone 2</td>
+                                            <td>Belgique, Luxembourg, Suisse</td>
+                                            <td>5-7 jours</td>
+                                            <td>+10 €</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zone 3</td>
+                                            <td>Allemagne, Espagne, Italie, Pays-Bas</td>
+                                            <td>7-10 jours</td>
+                                            <td>+20 €</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zone 4</td>
+                                            <td>Autres pays UE</td>
+                                            <td>10-14 jours</td>
+                                            <td>+30 €</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Zone 5</td>
+                                            <td>Hors UE</td>
+                                            <td>14-21 jours</td>
+                                            <td>Sur devis</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="alert alert-info mt-3">
+                                <i class="fas fa-info-circle me-2"></i> Les délais indiqués sont donnés à titre indicatif et peuvent varier en fonction des conditions météorologiques et de la disponibilité des produits.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Suivi de commande -->
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h2 class="h4 mb-0">Suivi de commande</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Suivez l'état de votre commande en temps réel :</p>
+                            <form id="order-tracking-form" class="mb-4">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" id="order-number" placeholder="Numéro de commande" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control" id="order-email" placeholder="Email utilisé lors de la commande" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">Suivre ma commande</button>
+                                    </div>
+                                </div>
+                            </form>
+                            
+                            <div id="tracking-result" class="d-none">
+                                <div class="alert alert-success mb-4">
+                                    <h5>Commande #12345</h5>
+                                    <p class="mb-0">Passée le 15/06/2023</p>
+                                </div>
+                                
+                                <div class="tracking-timeline">
+                                    <div class="tracking-step completed">
+                                        <div class="tracking-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="tracking-content">
+                                            <h6>Commande confirmée</h6>
+                                            <p class="text-muted">15/06/2023 à 14:30</p>
+                                        </div>
+                                    </div>
+                                    <div class="tracking-step completed">
+                                        <div class="tracking-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="tracking-content">
+                                            <h6>Paiement validé</h6>
+                                            <p class="text-muted">15/06/2023 à 14:35</p>
+                                        </div>
+                                    </div>
+                                    <div class="tracking-step completed">
+                                        <div class="tracking-icon">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="tracking-content">
+                                            <h6>En cours de préparation</h6>
+                                            <p class="text-muted">16/06/2023 à 09:15</p>
+                                        </div>
+                                    </div>
+                                    <div class="tracking-step active">
+                                        <div class="tracking-icon">
+                                            <i class="fas fa-box"></i>
+                                        </div>
+                                        <div class="tracking-content">
+                                            <h6>Expédiée</h6>
+                                            <p class="text-muted">17/06/2023 à 11:20</p>
+                                        </div>
+                                    </div>
+                                    <div class="tracking-step">
+                                        <div class="tracking-icon">
+                                            <i class="fas fa-truck"></i>
+                                        </div>
+                                        <div class="tracking-content">
+                                            <h6>En cours de livraison</h6>
+                                            <p class="text-muted">Prévu le 19/06/2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="tracking-step">
+                                        <div class="tracking-icon">
+                                            <i class="fas fa-home"></i>
+                                        </div>
+                                        <div class="tracking-content">
+                                            <h6>Livrée</h6>
+                                            <p class="text-muted">-</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <h6>Numéro de suivi : <span class="tracking-number">LZ123456789FR</span></h6>
+                                    <p>Transporteur : <span class="carrier">Chronopost</span></p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-external-link-alt me-2"></i> Suivre sur le site du transporteur
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <!-- FAQ Livraison -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h2 class="h4 mb-0">Questions fréquentes</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="accordion" id="deliveryFaq">
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                            Quand vais-je recevoir ma commande ?
+                                        </button>
+                                    </h3>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#deliveryFaq">
+                                        <div class="accordion-body">
+                                            Les délais de livraison varient selon l'option choisie. La livraison standard prend généralement 3 à 5 jours ouvrés, tandis que la livraison express est effectuée en 1 à 2 jours ouvrés. Pour les meubles volumineux, un délai supplémentaire peut s'appliquer.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                            Comment suivre ma commande ?
+                                        </button>
+                                    </h3>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#deliveryFaq">
+                                        <div class="accordion-body">
+                                            Vous pouvez suivre votre commande en utilisant le formulaire de suivi sur cette page. Il vous suffit d'entrer votre numéro de commande et l'email utilisé lors de l'achat. Vous recevrez également des mises à jour par email à chaque étape de la livraison.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="headingThree">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                            Que faire si je ne suis pas disponible lors de la livraison ?
+                                        </button>
+                                    </h3>
+                                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#deliveryFaq">
+                                        <div class="accordion-body">
+                                            Si vous n'êtes pas disponible lors de la livraison, le livreur laissera un avis de passage. Vous pourrez alors reprogrammer la livraison à une date qui vous convient via le site du transporteur ou en contactant notre service client.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="headingFour">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                            Livrez-vous à l'international ?
+                                        </button>
+                                    </h3>
+                                    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#deliveryFaq">
+                                        <div class="accordion-body">
+                                            Oui, nous livrons dans de nombreux pays. Les frais et délais de livraison varient selon la zone géographique. Consultez notre tableau des zones de livraison pour plus d'informations ou contactez notre service client pour les destinations non listées.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h3 class="accordion-header" id="headingFive">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                                            Comment fonctionne la livraison avec installation ?
+                                        </button>
+                                    </h3>
+                                    <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#deliveryFaq">
+                                        <div class="accordion-body">
+                                            Notre service de livraison Premium inclut la livraison à domicile et l'installation de vos meubles. Nos livreurs-installateurs monteront vos meubles et les placeront à l'endroit de votre choix. Ils repartiront avec tous les emballages pour vous éviter ce désagrément.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Calculateur de frais de port -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h2 class="h4 mb-0">Calculer vos frais de port</h2>
+                        </div>
+                        <div class="card-body">
+                            <form id="shipping-calculator">
+                                <div class="mb-3">
+                                    <label for="shipping-country" class="form-label">Pays</label>
+                                    <select class="form-select" id="shipping-country" required>
+                                        <option value="">Sélectionnez un pays</option>
+                                        <option value="FR" selected>France</option>
+                                        <option value="BE">Belgique</option>
+                                        <option value="CH">Suisse</option>
+                                        <option value="LU">Luxembourg</option>
+                                        <option value="DE">Allemagne</option>
+                                        <option value="ES">Espagne</option>
+                                        <option value="IT">Italie</option>
+                                        <option value="NL">Pays-Bas</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="shipping-postal-code" class="form-label">Code postal</label>
+                                    <input type="text" class="form-control" id="shipping-postal-code" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="shipping-weight" class="form-label">Poids total (kg)</label>
+                                    <input type="number" class="form-control" id="shipping-weight" min="1" value="10" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Calculer</button>
+                            </form>
+                            
+                            <div id="shipping-result" class="mt-4 d-none">
+                                <div class="alert alert-info">
+                                    <h6 class="mb-2">Frais de port estimés :</h6>
+                                    <p class="mb-0 fw-bold">9,99 €</p>
+                                </div>
+                                <div class="shipping-options mt-3">
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="shipping-option" id="standard-shipping" checked>
+                                        <label class="form-check-label d-flex justify-content-between" for="standard-shipping">
+                                            <span>Livraison Standard (3-5 jours)</span>
+                                            <span>9,99 €</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="radio" name="shipping-option" id="express-shipping">
+                                        <label class="form-check-label d-flex justify-content-between" for="express-shipping">
+                                            <span>Livraison Express (1-2 jours)</span>
+                                            <span>19,99 €</span>
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="shipping-option" id="premium-shipping">
+                                        <label class="form-check-label d-flex justify-content-between" for="premium-shipping">
+                                            <span>Livraison Premium avec installation</span>
+                                            <span>49,99 €</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact livraison -->
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h2 class="h4 mb-0">Besoin d'aide ?</h2>
+                        </div>
+                        <div class="card-body">
+                            <p>Notre équipe est à votre disposition pour toute question concernant la livraison de votre commande.</p>
+                            <div class="contact-options">
+                                <div class="contact-option mb-3">
+                                    <i class="fas fa-phone-alt me-2 text-primary"></i>
+                                    <span>+33 1 23 45 67 89</span>
+                                </div>
+                                <div class="contact-option mb-3">
+                                    <i class="fas fa-envelope me-2 text-primary"></i>
+                                    <span>livraison@meublechic.com</span>
+                                </div>
+                                <div class="contact-option">
+                                    <i class="fas fa-comment-dots me-2 text-primary"></i>
+                                    <a href="#" class="text-decoration-none">Chat en direct</a>
+                                </div>
+                            </div>
+                            <a href="contact.html" class="btn btn-outline-primary w-100 mt-3">
+                                Nous contacter
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">MeubleChic</h5>
+                    <p>Votre boutique de meubles en ligne avec une large sélection de mobilier design et de qualité pour tous les goûts et tous les budgets.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="catalogue.html" class="text-white text-decoration-none">Catalogue</a></li>
+                        <li class="mb-2"><a href="livraison.html" class="text-white text-decoration-none">Livraison</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Catégories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="catalogue.html?categorie=salon" class="text-white text-decoration-none">Salon</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=chambre" class="text-white text-decoration-none">Chambre</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=cuisine" class="text-white text-decoration-none">Cuisine</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=bureau" class="text-white text-decoration-none">Bureau</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=jardin" class="text-white text-decoration-none">Jardin</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Rue du Commerce, 75001 Paris</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@meublechic.com</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i> Lun-Sam: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="small mb-md-0">© 2023 MeubleChic. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-md-end">
+                        <img src="images/payment-methods.png" alt="Méthodes de paiement" class="payment-methods">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

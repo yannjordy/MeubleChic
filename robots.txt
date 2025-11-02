@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /backoffice/
+Disallow: /panier.html
+Disallow: /paiement.html
+Disallow: /compte.html
+
+Sitemap: https://www.meublechic.com/sitemap.xml

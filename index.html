@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boutique en ligne de meubles design et de qualité pour votre intérieur">
+    <title>MeubleChic - Votre boutique de meubles en ligne</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="fw-bold" style="color: #964B00;">Meuble</span><span class="fw-bold text-dark">Chic</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                Catalogue
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=salon">Salon</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=chambre">Chambre</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=cuisine">Cuisine</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=bureau">Bureau</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="catalogue.html">Tous les produits</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="livraison.html">Livraison</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex me-3">
+                        <input class="form-control me-2" type="search" placeholder="Rechercher un produit..." aria-label="Search">
+                        <button class="btn" style="border: 1px solid #964B00; color: #964B00;" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <div class="d-flex">
+                        <a href="panier.html" class="btn btn-outline-dark me-2">
+                            <i class="fas fa-shopping-cart"></i> <span class="badge bg-primary rounded-pill cart-count">0</span>
+                        </a>
+                        <a href="compte.html" class="btn btn-outline-dark">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bannière principale -->
+    <section class="hero-section">
+        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero-slide" style="background-image: url('images/banner1.jpg');">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Nouvelle collection été</h1>
+                                <p>Découvrez nos meubles tendance pour rafraîchir votre intérieur</p>
+                                <a href="catalogue.html?collection=ete" class="btn btn-primary btn-lg">Découvrir</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('images/banner2.jpg');">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Jusqu'à -50% sur le mobilier de salon</h1>
+                                <p>Offre limitée, profitez-en dès maintenant</p>
+                                <a href="catalogue.html?promo=salon" class="btn btn-primary btn-lg">Voir les offres</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero-slide" style="background-image: url('images/banner3.jpg');">
+                        <div class="container">
+                            <div class="hero-content">
+                                <h1>Meubles éco-responsables</h1>
+                                <p>Notre sélection de mobilier durable et respectueux de l'environnement</p>
+                                <a href="catalogue.html?collection=eco" class="btn btn-primary btn-lg">Explorer</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Catégories populaires -->
+    <section class="categories-section py-5">
+        <div class="container">
+            <h2 class="text-center mb-4">Nos catégories populaires</h2>
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <a href="catalogue.html?categorie=salon" class="category-card">
+                        <div class="card h-100">
+                            <img src="table de salon.jpg" class="card-img-top" alt="Mobilier de salon">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Salon</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="catalogue.html?categorie=chambre" class="category-card">
+                        <div class="card h-100">
+                            <img src="chambre1.jpg" class="card-img-top" alt="Mobilier de chambre">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Chambre</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="catalogue.html?categorie=cuisine" class="category-card">
+                        <div class="card h-100">
+                            <img src="cuisine.jpg" class="card-img-top" alt="Mobilier de cuisine">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Cuisine</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-md-3 col-6">
+                    <a href="catalogue.html?categorie=bureau" class="category-card">
+                        <div class="card h-100">
+                            <img src="bureau.jpg" class="card-img-top" alt="Mobilier de bureau">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Bureau</h5>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produits en vedette -->
+    <section class="featured-products py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">Produits en vedette</h2>
+            <div class="row g-4">
+                <!-- Produit 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="product-badge bg-danger text-white">-20%</div>
+                        <img src="IMG-20251102-WA0058.jpg" class="card-img-top" alt="Canapé moderne gris">
+                        <div class="card-body">
+                            <h5 class="card-title">Canapé Moderne Gris</h5>
+                            <div class="product-rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                                <span class="ms-1">(4.5)</span>
+                            </div>
+                            <p class="card-text">Canapé 3 places confortable avec revêtement en tissu premium.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-muted text-decoration-line-through">1200 €</span>
+                                    <span class="fw-bold ms-2">960 €</span>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="1"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Produit 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <img src="table de salon.jpg" class="card-img-top" alt="Table basse en bois">
+                        <div class="card-body">
+                            <h5 class="card-title">Table Basse Scandinave</h5>
+                            <div class="product-rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="far fa-star text-warning"></i>
+                                <span class="ms-1">(4.0)</span>
+                            </div>
+                            <p class="card-text">Table basse en bois massif avec design scandinave minimaliste.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="fw-bold">350 €</span>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="2"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Produit 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <div class="product-badge bg-success text-white">Nouveau</div>
+                        <img src="lit.jpg" class="card-img-top" alt="Lit moderne">
+                        <div class="card-body">
+                            <h5 class="card-title">Lit Design Contemporain</h5>
+                            <div class="product-rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <span class="ms-1">(5.0)</span>
+                            </div>
+                            <p class="card-text">Lit king size avec tête de lit capitonnée et rangements intégrés.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="fw-bold">890 €</span>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="3"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Produit 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="card product-card h-100">
+                        <img src="armoir.jpg" class="card-img-top" alt="Armoire en bois">
+                        <div class="card-body">
+                            <h5 class="card-title">Armoire Vintage</h5>
+                            <div class="product-rating mb-2">
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star text-warning"></i>
+                                <i class="fas fa-star-half-alt text-warning"></i>
+                                <i class="far fa-star text-warning"></i>
+                                <span class="ms-1">(3.5)</span>
+                            </div>
+                            <p class="card-text">Armoire en bois massif avec finition vintage et portes coulissantes.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="fw-bold">750 €</span>
+                                </div>
+                                <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="4"><i class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="catalogue.html" class="btn btn-primary">Voir tous les produits</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avantages -->
+    <section class="advantages-section py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6">
+                    <div class="advantage-item text-center">
+                        <div class="advantage-icon mb-3">
+                            <i class="fas fa-truck fa-3x text-primary"></i>
+                        </div>
+                        <h5>Livraison rapide</h5>
+                        <p class="small">Livraison sous 3 à 5 jours ouvrés</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="advantage-item text-center">
+                        <div class="advantage-icon mb-3">
+                            <i class="fas fa-undo fa-3x text-primary"></i>
+                        </div>
+                        <h5>Retours gratuits</h5>
+                        <p class="small">30 jours pour changer d'avis</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="advantage-item text-center">
+                        <div class="advantage-icon mb-3">
+                            <i class="fas fa-lock fa-3x text-primary"></i>
+                        </div>
+                        <h5>Paiement sécurisé</h5>
+                        <p class="small">Transactions 100% sécurisées</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="advantage-item text-center">
+                        <div class="advantage-icon mb-3">
+                            <i class="fas fa-headset fa-3x text-primary"></i>
+                        </div>
+                        <h5>Service client</h5>
+                        <p class="small">Assistance 7j/7 de 9h à 19h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center">
+                    <h3>Inscrivez-vous à notre newsletter</h3>
+                    <p class="mb-4">Recevez nos dernières offres et nouveautés directement dans votre boîte mail</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Votre adresse email" required>
+                            <button class="btn btn-dark" type="submit">S'inscrire</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">MeubleChic</h5>
+                    <p>Votre boutique de meubles en ligne avec une large sélection de mobilier design et de qualité pour tous les goûts et tous les budgets.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="catalogue.html" class="text-white text-decoration-none">Catalogue</a></li>
+                        <li class="mb-2"><a href="livraison.html" class="text-white text-decoration-none">Livraison</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Catégories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="catalogue.html?categorie=salon" class="text-white text-decoration-none">Salon</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=chambre" class="text-white text-decoration-none">Chambre</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=cuisine" class="text-white text-decoration-none">Cuisine</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=bureau" class="text-white text-decoration-none">Bureau</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=jardin" class="text-white text-decoration-none">Jardin</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Rue du Commerce, 75001 Paris</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@meublechic.com</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i> Lun-Sam: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="small mb-md-0">© 2023 MeubleChic. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-md-end">
+                        <img src="images/payment-methods.png" alt="Méthodes de paiement" class="payment-methods">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

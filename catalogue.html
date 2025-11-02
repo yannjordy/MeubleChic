@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catalogue de meubles design et de qualité pour votre intérieur">
+    <title>Catalogue - MeubleChic</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="fw-bold text-primary">Meuble</span><span class="fw-bold text-dark">Chic</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                Catalogue
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=salon">Salon</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=chambre">Chambre</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=cuisine">Cuisine</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=bureau">Bureau</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="catalogue.html">Tous les produits</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="livraison.html">Livraison</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex me-3">
+                        <input class="form-control me-2" type="search" placeholder="Rechercher un produit..." aria-label="Search">
+                        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <div class="d-flex">
+                        <a href="panier.html" class="btn btn-outline-dark me-2">
+                            <i class="fas fa-shopping-cart"></i> <span class="badge bg-primary rounded-pill cart-count">0</span>
+                        </a>
+                        <a href="compte.html" class="btn btn-outline-dark">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bannière de la page catalogue -->
+    <section class="page-banner bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-3">Catalogue</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Catalogue</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0"><span id="product-count">0</span> produits trouvés</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <section class="catalogue-section py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar avec filtres -->
+                <div class="col-lg-3 mb-4">
+                    <div class="filter-sidebar">
+                        <h4 class="mb-4">Filtres</h4>
+                        
+                        <!-- Filtre par catégorie -->
+                        <div class="filter-group">
+                            <h5>Catégories</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="salon" id="cat-salon">
+                                <label class="form-check-label" for="cat-salon">
+                                    Salon
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="chambre" id="cat-chambre">
+                                <label class="form-check-label" for="cat-chambre">
+                                    Chambre
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="cuisine" id="cat-cuisine">
+                                <label class="form-check-label" for="cat-cuisine">
+                                    Cuisine
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="bureau" id="cat-bureau">
+                                <label class="form-check-label" for="cat-bureau">
+                                    Bureau
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="jardin" id="cat-jardin">
+                                <label class="form-check-label" for="cat-jardin">
+                                    Jardin
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Filtre par prix -->
+                        <div class="filter-group">
+                            <h5>Prix</h5>
+                            <div class="price-range-slider">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <label for="min-price" class="form-label">Min</label>
+                                        <input type="number" class="form-control" id="min-price" placeholder="0" min="0">
+                                    </div>
+                                    <div class="col-6">
+                                        <label for="max-price" class="form-label">Max</label>
+                                        <input type="number" class="form-control" id="max-price" placeholder="2000" min="0">
+                                    </div>
+                                </div>
+                                <input type="range" class="form-range mt-3" min="0" max="2000" step="100" id="price-range">
+                            </div>
+                        </div>
+                        
+                        <!-- Filtre par style -->
+                        <div class="filter-group">
+                            <h5>Style</h5>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="moderne" id="style-moderne">
+                                <label class="form-check-label" for="style-moderne">
+                                    Moderne
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="scandinave" id="style-scandinave">
+                                <label class="form-check-label" for="style-scandinave">
+                                    Scandinave
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="industriel" id="style-industriel">
+                                <label class="form-check-label" for="style-industriel">
+                                    Industriel
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="vintage" id="style-vintage">
+                                <label class="form-check-label" for="style-vintage">
+                                    Vintage
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="contemporain" id="style-contemporain">
+                                <label class="form-check-label" for="style-contemporain">
+                                    Contemporain
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Filtre par couleur -->
+                        <div class="filter-group">
+                            <h5>Couleur</h5>
+                            <div class="d-flex flex-wrap">
+                                <div class="color-option me-2 mb-2" style="background-color: #000;" data-color="noir" title="Noir"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #fff; border: 1px solid #ddd;" data-color="blanc" title="Blanc"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #964B00;" data-color="marron" title="Marron"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #808080;" data-color="gris" title="Gris"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #964B00;" data-color="bleu" title="Bleu"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #008000;" data-color="vert" title="Vert"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #FF0000;" data-color="rouge" title="Rouge"></div>
+                                <div class="color-option me-2 mb-2" style="background-color: #FFFF00;" data-color="jaune" title="Jaune"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Boutons d'action -->
+                        <div class="mt-4">
+                            <button class="btn btn-primary w-100 mb-2" id="apply-filters">Appliquer les filtres</button>
+                            <button class="btn btn-outline-secondary w-100" id="reset-filters">Réinitialiser</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Liste des produits -->
+                <div class="col-lg-9">
+                    <!-- Options de tri -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="d-flex align-items-center">
+                            <label for="sort-options" class="me-2">Trier par:</label>
+                            <select class="form-select" id="sort-options">
+                                <option value="popularity">Popularité</option>
+                                <option value="price-asc">Prix croissant</option>
+                                <option value="price-desc">Prix décroissant</option>
+                                <option value="newest">Nouveautés</option>
+                            </select>
+                        </div>
+                        <div class="d-flex">
+                            <button class="btn btn-outline-secondary me-2 view-btn" data-view="grid" title="Vue grille">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="btn btn-outline-secondary view-btn" data-view="list" title="Vue liste">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grille de produits -->
+                    <div class="row g-4 products-container">
+                        <!-- Les produits seront chargés dynamiquement via JavaScript -->
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Page navigation" class="mt-5">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Précédent</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Suivant</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">MeubleChic</h5>
+                    <p>Votre boutique de meubles en ligne avec une large sélection de mobilier design et de qualité pour tous les goûts et tous les budgets.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="catalogue.html" class="text-white text-decoration-none">Catalogue</a></li>
+                        <li class="mb-2"><a href="livraison.html" class="text-white text-decoration-none">Livraison</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Catégories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="catalogue.html?categorie=salon" class="text-white text-decoration-none">Salon</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=chambre" class="text-white text-decoration-none">Chambre</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=cuisine" class="text-white text-decoration-none">Cuisine</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=bureau" class="text-white text-decoration-none">Bureau</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=jardin" class="text-white text-decoration-none">Jardin</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Rue du Commerce, 75001 Paris</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@meublechic.com</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i> Lun-Sam: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="small mb-md-0">© 2023 MeubleChic. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-md-end">
+                        <img src="images/payment-methods.png" alt="Méthodes de paiement" class="payment-methods">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

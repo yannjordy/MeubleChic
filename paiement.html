@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Paiement sécurisé - MeubleChic">
+    <title>Paiement - MeubleChic</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="fw-bold text-primary">Meuble</span><span class="fw-bold text-dark">Chic</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                Catalogue
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=salon">Salon</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=chambre">Chambre</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=cuisine">Cuisine</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=bureau">Bureau</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="catalogue.html">Tous les produits</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="livraison.html">Livraison</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex me-3">
+                        <input class="form-control me-2" type="search" placeholder="Rechercher un produit..." aria-label="Search">
+                        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <div class="d-flex">
+                        <a href="panier.html" class="btn btn-primary me-2">
+                            <i class="fas fa-shopping-cart"></i> <span class="badge bg-light text-dark rounded-pill cart-count">0</span>
+                        </a>
+                        <a href="compte.html" class="btn btn-outline-dark">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bannière de la page paiement -->
+    <section class="page-banner bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-3">Paiement Sécurisé</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                            <li class="breadcrumb-item"><a href="panier.html">Panier</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Paiement</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="secure-payment-badge">
+                        <i class="fas fa-lock me-2"></i> Paiement 100% sécurisé
+                        <img src="images/ssl-badge.png" alt="SSL Secure" class="ms-2" height="30">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <section class="checkout-section py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Formulaire de paiement -->
+                <div class="col-lg-8 mb-4">
+                    <div class="checkout-steps mb-4">
+                        <div class="row">
+                            <div class="col-4 text-center">
+                                <div class="step completed">
+                                    <div class="step-icon">
+                                        <i class="fas fa-shopping-cart"></i>
+                                    </div>
+                                    <div class="step-text">Panier</div>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="step active">
+                                    <div class="step-icon">
+                                        <i class="fas fa-credit-card"></i>
+                                    </div>
+                                    <div class="step-text">Paiement</div>
+                                </div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="step">
+                                    <div class="step-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="step-text">Confirmation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Informations client -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Informations personnelles</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="customer-info-form">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstname" class="form-label">Prénom *</label>
+                                        <input type="text" class="form-control" id="firstname" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastname" class="form-label">Nom *</label>
+                                        <input type="text" class="form-control" id="lastname" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Téléphone *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Adresse de livraison -->
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Adresse de livraison</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="shipping-address-form">
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Adresse *</label>
+                                    <input type="text" class="form-control" id="address" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="address2" class="form-label">Complément d'adresse</label>
+                                    <input type="text" class="form-control" id="address2">
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="postal_code" class="form-label">Code postal *</label>
+                                        <input type="text" class="form-control" id="postal_code" required>
+                                    </div>
+                                    <div class="col-md-8 mb-3">
+                                        <label for="city" class="form-label">Ville *</label>
+                                        <input type="text" class="form-control" id="city" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="country" class="form-label">Pays *</label>
+                                    <select class="form-select" id="country" required>
+                                        <option value="">Sélectionnez un pays</option>
+                                        <option value="FR" selected>France</option>
+                                        <option value="BE">Belgique</option>
+                                        <option value="CH">Suisse</option>
+                                        <option value="LU">Luxembourg</option>
+                                        <option value="MC">Monaco</option>
+                                    </select>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="billing-same">
+                                    <label class="form-check-label" for="billing-same">
+                                        L'adresse de facturation est identique à l'adresse de livraison
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Méthode de paiement -->
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Méthode de paiement</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="payment-method-form">
+                                <div class="payment-methods">
+                                    <!-- Carte bancaire -->
+                                    <div class="payment-method mb-4">
+                                        <div class="form-check payment-method-header mb-3">
+                                            <input class="form-check-input" type="radio" name="payment_method" id="credit-card" value="credit-card" checked>
+                                            <label class="form-check-label d-flex align-items-center" for="credit-card">
+                                                <span class="me-3">Carte bancaire</span>
+                                                <div class="payment-icons">
+                                                    <i class="fab fa-cc-visa me-2"></i>
+                                                    <i class="fab fa-cc-mastercard me-2"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="payment-method-body" id="credit-card-form">
+                                            <div class="mb-3">
+                                                <label for="card_number" class="form-label">Numéro de carte *</label>
+                                                <input type="text" class="form-control" id="card_number" placeholder="1234 5678 9012 3456" required>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="card_expiry" class="form-label">Date d'expiration *</label>
+                                                    <input type="text" class="form-control" id="card_expiry" placeholder="MM/AA" required>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="card_cvv" class="form-label">CVV *</label>
+                                                    <input type="text" class="form-control" id="card_cvv" placeholder="123" required>
+                                                    <div class="form-text">
+                                                        <i class="fas fa-question-circle"></i> 
+                                                        Les 3 derniers chiffres au dos de votre carte
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="card_name" class="form-label">Nom sur la carte *</label>
+                                                <input type="text" class="form-control" id="card_name" required>
+                                            </div>
+                                            <div class="secure-payment-info">
+                                                <i class="fas fa-lock me-2"></i> Vos informations de paiement sont sécurisées avec le cryptage SSL et la vérification 3D Secure.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Orange Money -->
+                                    <div class="payment-method mb-4">
+                                        <div class="form-check payment-method-header mb-3">
+                                            <input class="form-check-input" type="radio" name="payment_method" id="orange-money" value="orange-money">
+                                            <label class="form-check-label d-flex align-items-center" for="orange-money">
+                                                <span class="me-3">Orange Money</span>
+                                                <div class="payment-icons">
+                                                    <i class="fas fa-mobile-alt"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="payment-method-body d-none" id="orange-money-form">
+                                            <div class="mb-3">
+                                                <label for="orange_phone" class="form-label">Numéro de téléphone Orange *</label>
+                                                <input type="tel" class="form-control" id="orange_phone" placeholder="+XXX XXXXXXXXX">
+                                            </div>
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-info-circle me-2"></i> Vous recevrez un SMS avec un code de confirmation pour valider votre paiement.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- MTN Mobile Money -->
+                                    <div class="payment-method mb-4">
+                                        <div class="form-check payment-method-header mb-3">
+                                            <input class="form-check-input" type="radio" name="payment_method" id="mtn-money" value="mtn-money">
+                                            <label class="form-check-label d-flex align-items-center" for="mtn-money">
+                                                <span class="me-3">MTN Mobile Money</span>
+                                                <div class="payment-icons">
+                                                    <i class="fas fa-mobile-alt"></i>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div class="payment-method-body d-none" id="mtn-money-form">
+                                            <div class="mb-3">
+                                                <label for="mtn_phone" class="form-label">Numéro de téléphone MTN *</label>
+                                                <input type="tel" class="form-control" id="mtn_phone" placeholder="+XXX XXXXXXXXX">
+                                            </div>
+                                            <div class="alert alert-info">
+                                                <i class="fas fa-info-circle me-2"></i> Vous recevrez un SMS avec un code de confirmation pour valider votre paiement.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="terms-conditions" required>
+                                    <label class="form-check-label" for="terms-conditions">
+                                        J'accepte les <a href="conditions.html" target="_blank">conditions générales de vente</a> *
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Résumé de la commande -->
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Résumé de la commande</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="order-summary">
+                                <div id="order-items">
+                                    <!-- Les articles seront chargés dynamiquement via JavaScript -->
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Sous-total</span>
+                                    <span id="order-subtotal">0 €</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Frais de livraison</span>
+                                    <span id="order-shipping">0 €</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>Réduction</span>
+                                    <span id="order-discount">0 €</span>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between fw-bold">
+                                    <span>Total</span>
+                                    <span id="order-total">0 €</span>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary w-100 mt-4" id="place-order-btn">
+                                Confirmer et payer
+                            </button>
+                            <a href="panier.html" class="btn btn-link w-100 mt-2">
+                                <i class="fas fa-arrow-left me-2"></i> Retour au panier
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Besoin d'aide -->
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Besoin d'aide ?</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="help-options">
+                                <div class="help-option mb-3">
+                                    <i class="fas fa-phone-alt me-2"></i>
+                                    <span>+33 1 23 45 67 89</span>
+                                </div>
+                                <div class="help-option mb-3">
+                                    <i class="fas fa-envelope me-2"></i>
+                                    <span>support@meublechic.com</span>
+                                </div>
+                                <div class="help-option">
+                                    <i class="fas fa-comment-dots me-2"></i>
+                                    <a href="#" class="text-decoration-none">Chat en direct</a>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="secure-payment-info text-center">
+                                <div class="mb-2">
+                                    <i class="fas fa-lock me-2"></i>
+                                    <span>Paiement 100% sécurisé</span>
+                                </div>
+                                <div class="payment-icons d-flex justify-content-center">
+                                    <i class="fab fa-cc-visa me-2"></i>
+                                    <i class="fab fa-cc-mastercard me-2"></i>
+                                    <i class="fas fa-mobile-alt me-2"></i>
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">MeubleChic</h5>
+                    <p>Votre boutique de meubles en ligne avec une large sélection de mobilier design et de qualité pour tous les goûts et tous les budgets.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="catalogue.html" class="text-white text-decoration-none">Catalogue</a></li>
+                        <li class="mb-2"><a href="livraison.html" class="text-white text-decoration-none">Livraison</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Catégories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="catalogue.html?categorie=salon" class="text-white text-decoration-none">Salon</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=chambre" class="text-white text-decoration-none">Chambre</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=cuisine" class="text-white text-decoration-none">Cuisine</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=bureau" class="text-white text-decoration-none">Bureau</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=jardin" class="text-white text-decoration-none">Jardin</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Rue du Commerce, 75001 Paris</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@meublechic.com</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i> Lun-Sam: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="small mb-md-0">© 2023 MeubleChic. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-md-end">
+                        <img src="images/payment-methods.png" alt="Méthodes de paiement" class="payment-methods">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de confirmation de commande -->
+    <div class="modal fade" id="order-confirmation-modal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Confirmation de commande</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="confirmation-icon mb-4">
+                        <i class="fas fa-check-circle text-success fa-5x"></i>
+                    </div>
+                    <h4>Merci pour votre commande !</h4>
+                    <p>Votre commande #<span id="order-number">12345</span> a été confirmée.</p>
+                    <p>Un email de confirmation a été envoyé à <span id="confirmation-email">email@example.com</span>.</p>
+                    <div class="alert alert-info mt-4">
+                        <i class="fas fa-info-circle me-2"></i> Vous pouvez suivre l'état de votre commande dans votre espace client.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="index.html" class="btn btn-primary">Retour à l'accueil</a>
+                    <a href="compte.html" class="btn btn-outline-secondary">Mon compte</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container pour les notifications -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Votre panier d'achat - MeubleChic">
+    <title>Panier - MeubleChic</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec navigation -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="fw-bold text-primary">Meuble</span><span class="fw-bold text-dark">Chic</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                                Catalogue
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=salon">Salon</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=chambre">Chambre</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=cuisine">Cuisine</a></li>
+                                <li><a class="dropdown-item" href="catalogue.html?categorie=bureau">Bureau</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="catalogue.html">Tous les produits</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="livraison.html">Livraison</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                    </ul>
+                    <form class="d-flex me-3">
+                        <input class="form-control me-2" type="search" placeholder="Rechercher un produit..." aria-label="Search">
+                        <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                    <div class="d-flex">
+                        <a href="panier.html" class="btn btn-primary me-2">
+                            <i class="fas fa-shopping-cart"></i> <span class="badge bg-light text-dark rounded-pill cart-count">0</span>
+                        </a>
+                        <a href="compte.html" class="btn btn-outline-dark">
+                            <i class="fas fa-user"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bannière de la page panier -->
+    <section class="page-banner bg-light py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="mb-3">Votre Panier</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Accueil</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Panier</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <section class="cart-section py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Liste des articles du panier -->
+                <div class="col-lg-8 mb-4">
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Articles dans votre panier</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="cart-items">
+                                <!-- Les articles du panier seront chargés dynamiquement via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Résumé de la commande -->
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Résumé de la commande</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="cart-summary">
+                                <div class="cart-summary-row d-flex justify-content-between">
+                                    <span>Sous-total</span>
+                                    <span id="cart-subtotal">0 €</span>
+                                </div>
+                                <div class="cart-summary-row d-flex justify-content-between">
+                                    <span>Frais de livraison</span>
+                                    <span id="cart-shipping">0 €</span>
+                                </div>
+                                <hr>
+                                <div class="cart-summary-row d-flex justify-content-between fw-bold">
+                                    <span>Total</span>
+                                    <span id="cart-total">0 €</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Coupon de réduction -->
+                            <div class="coupon-section mt-4">
+                                <h6>Vous avez un code promo ?</h6>
+                                <form id="coupon-form">
+                                    <div class="input-group mb-3">
+                                        <input type="text" class="form-control" id="coupon-code" placeholder="Entrez votre code">
+                                        <button class="btn btn-outline-primary" type="submit">Appliquer</button>
+                                    </div>
+                                </form>
+                                <div id="coupon-feedback"></div>
+                            </div>
+                            
+                            <!-- Boutons d'action -->
+                            <div class="mt-4">
+                                <button class="btn btn-primary w-100 mb-2" id="proceed-to-checkout">Passer à la caisse</button>
+                                <button class="btn btn-outline-secondary w-100" id="continue-shopping">Continuer vos achats</button>
+                                <button class="btn btn-link text-danger w-100 mt-3" id="clear-cart">
+                                    <i class="fas fa-trash-alt me-2"></i> Vider le panier
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Méthodes de paiement acceptées -->
+                    <div class="card mt-4">
+                        <div class="card-header bg-white">
+                            <h5 class="mb-0">Nous acceptons</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="payment-methods-icons d-flex flex-wrap justify-content-between">
+                                <div class="payment-icon mb-2">
+                                    <i class="fab fa-cc-visa fa-2x"></i>
+                                </div>
+                                <div class="payment-icon mb-2">
+                                    <i class="fab fa-cc-mastercard fa-2x"></i>
+                                </div>
+                                <div class="payment-icon mb-2">
+                                    <i class="fas fa-mobile-alt fa-2x"></i>
+                                    <span class="ms-1 small">Orange Money</span>
+                                </div>
+                                <div class="payment-icon mb-2">
+                                    <i class="fas fa-mobile-alt fa-2x"></i>
+                                    <span class="ms-1 small">MTN Money</span>
+                                </div>
+                            </div>
+                            <div class="secure-payment mt-3 text-center">
+                                <i class="fas fa-lock me-2"></i>
+                                <span>Paiement 100% sécurisé</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Produits suggérés -->
+            <div class="suggested-products mt-5">
+                <h3 class="mb-4">Vous pourriez aussi aimer</h3>
+                <div class="row g-4">
+                    <!-- Produit 1 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="IMG-20251102-WA0058.jpg" class="card-img-top" alt="Produit suggéré">
+                            <div class="card-body">
+                                <h5 class="card-title">Fauteuil Confort</h5>
+                                <div class="product-rating mb-2">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="far fa-star text-warning"></i>
+                                    <span class="ms-1">(4.0)</span>
+                                </div>
+                                <p class="card-text">Fauteuil confortable avec accoudoirs rembourrés.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fw-bold">450 €</span>
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="5"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produit 2 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <img src="ensenble table .jpg" class="card-img-top" alt="Produit suggéré">
+                            <div class="card-body">
+                                <h5 class="card-title">Table à Manger</h5>
+                                <div class="product-rating mb-2">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star-half-alt text-warning"></i>
+                                    <span class="ms-1">(4.5)</span>
+                                </div>
+                                <p class="card-text">Table à manger extensible en bois massif.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fw-bold">780 €</span>
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="6"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produit 3 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <div class="product-badge bg-success text-white">Nouveau</div>
+                            <img src="etagere.jpg" class="card-img-top" alt="Produit suggéré">
+                            <div class="card-body">
+                                <h5 class="card-title">Étagère Modulable</h5>
+                                <div class="product-rating mb-2">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <span class="ms-1">(5.0)</span>
+                                </div>
+                                <p class="card-text">Étagère modulable et personnalisable.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="fw-bold">320 €</span>
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="7"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produit 4 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card product-card h-100">
+                            <div class="product-badge bg-danger text-white">-15%</div>
+                            <img src="lampe .jpg" class="card-img-top" alt="Produit suggéré">
+                            <div class="card-body">
+                                <h5 class="card-title">Lampadaire Design</h5>
+                                <div class="product-rating mb-2">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star-half-alt text-warning"></i>
+                                    <i class="far fa-star text-warning"></i>
+                                    <span class="ms-1">(3.5)</span>
+                                </div>
+                                <p class="card-text">Lampadaire moderne avec variateur d'intensité.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="text-muted text-decoration-line-through">200 €</span>
+                                        <span class="fw-bold ms-2">170 €</span>
+                                    </div>
+                                    <button class="btn btn-outline-primary btn-sm add-to-cart" data-id="8"><i class="fas fa-shopping-cart"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">MeubleChic</h5>
+                    <p>Votre boutique de meubles en ligne avec une large sélection de mobilier design et de qualité pour tous les goûts et tous les budgets.</p>
+                    <div class="social-links mt-4">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Liens rapides</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Accueil</a></li>
+                        <li class="mb-2"><a href="catalogue.html" class="text-white text-decoration-none">Catalogue</a></li>
+                        <li class="mb-2"><a href="livraison.html" class="text-white text-decoration-none">Livraison</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Catégories</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="catalogue.html?categorie=salon" class="text-white text-decoration-none">Salon</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=chambre" class="text-white text-decoration-none">Chambre</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=cuisine" class="text-white text-decoration-none">Cuisine</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=bureau" class="text-white text-decoration-none">Bureau</a></li>
+                        <li class="mb-2"><a href="catalogue.html?categorie=jardin" class="text-white text-decoration-none">Jardin</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h5 class="text-uppercase mb-4">Contact</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> 123 Rue du Commerce, 75001 Paris</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +33 1 23 45 67 89</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> contact@meublechic.com</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i> Lun-Sam: 9h-19h</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p class="small mb-md-0">© 2023 MeubleChic. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-md-end">
+                        <img src="table traditionelle.jpg" alt="Méthodes de paiement" class="payment-methods">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Container pour les notifications -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
